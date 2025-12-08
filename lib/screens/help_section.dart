@@ -4,13 +4,14 @@ import 'package:info/config/theme.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:info/screens/privacy_policy_screen.dart';
 import 'package:info/screens/tutorial_screen.dart';
+import 'package:info/screens/news_screen.dart';
 
 class HelpSection extends StatelessWidget {
   const HelpSection({super.key});
 
   Future<void> _launchWhatsApp() async {
     const phone = "+59177493013";
-    const message = "Hola! Soy estudiante nuevo...";
+    const message = "Hola! Soy estudiante de Infocal, necesito ayuda con...";
     final Uri url = Uri.parse("https://wa.me/$phone?text=${Uri.encodeComponent(message)}");
 
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
@@ -157,6 +158,22 @@ class HelpSection extends StatelessWidget {
 
                 _buildHelpCard(
                   context,
+                  icon: Icons.newspaper_rounded,
+                  title: "Noticias y Anuncios",
+                  subtitle: "Comunicados oficiales en tiempo real.",
+                  color: Colors.orange,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const NewsScreen()),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 20),
+
+                _buildHelpCard(
+                  context,
                   icon: FontAwesomeIcons.whatsapp,
                   title: "Soporte Técnico",
                   subtitle: "Chat directo con Soporte Técnico.",
@@ -289,3 +306,36 @@ class HelpSection extends StatelessWidget {
     );
   }
 }
+
+/*
+* // BOTÓN 0: NOTICIAS (NUEVO)
+                _buildHelpCard(
+                  context,
+                  icon: Icons.newspaper_rounded, // Icono de periódico
+                  title: "Noticias y Anuncios",
+                  subtitle: "Comunicados oficiales en tiempo real.",
+                  color: Colors.orange, // Color distintivo
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const NewsScreen()),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 20),
+
+---
+
+### ¿Qué vas a lograr con esto?
+
+Cuando le muestres esto al docente:
+1.  Abrirás la app (que funciona perfecto con mapas 3D).
+2.  Irás a Ayuda -> Noticias.
+3.  Saldrá un círculo de carga.
+4.  **¡BAM!** Saldrá la lista real de anuncios que él puso en su sistema ("Agasajo del estudiante", "Beca Trabajo", etc.).
+5.  Abrirás uno y se verá el contenido formateado.
+
+Ahí le dices: **"Ingeniero, la conexión está hecha. Mi app ya habla con los servidores de Infocal."**
+
+¡Dale con todo! Si te sale algún error rojo al compilar, avísame. 🚀*/
