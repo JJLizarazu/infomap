@@ -306,36 +306,3 @@ class HelpSection extends StatelessWidget {
     );
   }
 }
-
-/*
-* // BOTÓN 0: NOTICIAS (NUEVO)
-                _buildHelpCard(
-                  context,
-                  icon: Icons.newspaper_rounded, // Icono de periódico
-                  title: "Noticias y Anuncios",
-                  subtitle: "Comunicados oficiales en tiempo real.",
-                  color: Colors.orange, // Color distintivo
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const NewsScreen()),
-                    );
-                  },
-                ),
-
-                const SizedBox(height: 20),
-
----
-
-### ¿Qué vas a lograr con esto?
-
-Cuando le muestres esto al docente:
-1.  Abrirás la app (que funciona perfecto con mapas 3D).
-2.  Irás a Ayuda -> Noticias.
-3.  Saldrá un círculo de carga.
-4.  **¡BAM!** Saldrá la lista real de anuncios que él puso en su sistema ("Agasajo del estudiante", "Beca Trabajo", etc.).
-5.  Abrirás uno y se verá el contenido formateado.
-
-Ahí le dices: **"Ingeniero, la conexión está hecha. Mi app ya habla con los servidores de Infocal."**
-
-¡Dale con todo! Si te sale algún error rojo al compilar, avísame. 🚀*/
